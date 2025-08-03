@@ -1,6 +1,6 @@
 package net.supware.tipro;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
@@ -8,7 +8,7 @@ import android.view.View;
 /**
  * Created by doug on 4/5/15.
  */
-public class FullScreenActivity extends Activity {
+public class FullScreenActivity extends AppCompatActivity {
 
 	/**
 	 * The number of milliseconds to wait after
@@ -42,11 +42,11 @@ public class FullScreenActivity extends Activity {
 			// Note that system bars will only be "visible" if none of the
 			// LOW_PROFILE, HIDE_NAVIGATION, or FULLSCREEN flags are set.
 			if ((visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
-				getActionBar().show();
+				if (getSupportActionBar() != null) getSupportActionBar().show();
 				delayedHide(AUTO_HIDE_DELAY_MILLIS);
 			}
 			else {
-				getActionBar().hide();
+				if (getSupportActionBar() != null) getSupportActionBar().hide();
 			}
 		}
 	};

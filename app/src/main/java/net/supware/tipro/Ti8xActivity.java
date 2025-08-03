@@ -74,7 +74,7 @@ public abstract class Ti8xActivity extends FullScreenActivity {
 	private Runnable mEmulatorRunnable = new Runnable() {
 		public void run() {
 			if (mWakeLock != null && mDoWakeLock) {
-				mWakeLock.acquire();
+				mWakeLock.acquire(10*60*1000L /*10 minutes*/);
 			}
 
 			NativeLib.start(mGutsModel.mModelId, mGutsModel.mRomFilename,
@@ -175,7 +175,7 @@ public abstract class Ti8xActivity extends FullScreenActivity {
 		setContentView(R.layout.activity_main);
 
 		PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-		mWakeLock = pm.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, "Andie Graph Wake Lock");
+		mWakeLock = pm.newWakeLock(PowerManager.SCREEN_DIM_WAKE_LOCK, "AndieGraph:WakeLock");
 
 		mSkinView = (SkinView) findViewById(R.id.skin);
 		mSkinView.setClickable(true);
@@ -218,7 +218,7 @@ public abstract class Ti8xActivity extends FullScreenActivity {
 
 		mScreenView.clear();
 
-		super.onPause();
+		super.onStop();
 	}
 
 	@Override

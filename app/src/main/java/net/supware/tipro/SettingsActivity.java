@@ -7,7 +7,7 @@ import java.util.Iterator;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.os.Bundle;
-import android.preference.PreferenceActivity;
+import android.app.Activity;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
 
@@ -15,7 +15,7 @@ import net.supware.tipro.model.TIGutsModel;
 import net.supware.tipro.view.ProgressCategory;
 import net.supware.tipro.view.RomPreference;
 
-public class SettingsActivity extends PreferenceActivity {
+public class SettingsActivity extends Activity {
 	private static final String TAG = SettingsActivity.class.getSimpleName();
 
 	public static final String KEY_ROM_FILENAME = "rom_filename";
@@ -26,16 +26,17 @@ public class SettingsActivity extends PreferenceActivity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+		setContentView(R.layout.activity_settings);
 
-		addPreferencesFromResource(R.xml.preferences);
-
-		mRoms = (ProgressCategory) findPreference("roms");
+		// TODO: Implement settings UI
+		// For now, this is a placeholder activity
 	}
 
 	@Override
 	protected void onResume() {
 		super.onResume();
-		new FindAllRomsTask().execute();
+		// TODO: Re-implement ROM finding functionality
+		// new FindAllRomsTask().execute();
 	}
 
 	private class FindAllRomsTask extends FindRomsTask {
@@ -52,8 +53,9 @@ public class SettingsActivity extends PreferenceActivity {
 				addToFileQueue(new File(n).getParent());
 			}
 
-			mRoms.setProgress(true);
-			mRoms.removeAll();
+			// TODO: Update UI
+			// mRoms.setProgress(true);
+			// mRoms.removeAll();
 		}
 
 		@Override
@@ -89,14 +91,16 @@ public class SettingsActivity extends PreferenceActivity {
 				modelResId = R.string.model_ti86;
 				break;
 			}
-			RomPreference preference = new RomPreference(
-					SettingsActivity.this, mRoms, modelResId, filename);
-			mRoms.addPreference(preference);
+			// TODO: Update UI to show ROM
+			// RomPreference preference = new RomPreference(
+			// 		SettingsActivity.this, mRoms, modelResId, filename);
+			// mRoms.addPreference(preference);
 		}
 
 		@Override
 		public void onPostExecute(Void result) {
-			mRoms.setProgress(false);
+			// TODO: Update UI
+			// mRoms.setProgress(false);
 		}
 		
 		private void saveFoundNames() {

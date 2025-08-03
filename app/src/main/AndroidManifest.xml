@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest
-    package="net.supware.tipro"
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:installLocation="auto"
     android:versionCode="9"
     android:versionName="9">
 
-    <!-- Market Filters -->
-    <uses-sdk
-        android:minSdkVersion="4"
-        android:targetSdkVersion="8" />
 
     <uses-feature android:name="android.hardware.touchscreen" />
 
@@ -17,8 +12,8 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="true"
@@ -31,7 +26,8 @@
             android:configChanges="orientation|keyboardHidden|screenSize"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
-            android:theme="@style/FullscreenTheme">
+            android:theme="@style/FullscreenTheme"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -46,7 +42,8 @@
             android:name=".TI82"
             android:targetActivity=".MainActivity"
             android:icon="@mipmap/ic_launcher_82"
-            android:enabled="false">
+            android:enabled="false"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -60,7 +57,8 @@
             android:name=".TI83"
             android:targetActivity=".MainActivity"
             android:icon="@mipmap/ic_launcher_83"
-            android:enabled="false">
+            android:enabled="false"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -74,7 +72,8 @@
             android:name=".TI85"
             android:targetActivity=".MainActivity"
             android:icon="@mipmap/ic_launcher_85"
-            android:enabled="false">
+            android:enabled="false"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -88,7 +87,8 @@
             android:name=".TI86"
             android:targetActivity=".MainActivity"
             android:icon="@mipmap/ic_launcher_86"
-            android:enabled="false">
+            android:enabled="false"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -100,7 +100,8 @@
 
         <activity
             android:name=".SettingsActivity"
-            android:label="@string/app_name" />
+            android:label="@string/app_name"
+            android:exported="false" />
 
     </application>
 
